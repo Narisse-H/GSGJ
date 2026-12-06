@@ -1,6 +1,9 @@
-# 本仓库根目录只放杂物，Unity 工程的忽略规则在 Ave Novake-CGJ/.gitignore 里。
+# 本仓库根目录只放杂物，Unity 工程的忽略规则在 GStarGJ/.gitignore 里。
 # 注意：以 / 开头的规则只匹配本文件所在目录，所以 Unity 相关规则必须放在工程根目录，
-# 否则 /Library/、/Temp/ 之类不会命中嵌套目录 Ave Novake-CGJ/Library/。
+# 否则 /Library/、/Temp/ 之类不会命中嵌套目录 GStarGJ/Library/。
+
+# 旧工程 Ave Novake-CGJ 的本地备份副本，不进仓库
+/Test/
 
 # OS / 编辑器产生的垃圾文件
 .DS_Store
