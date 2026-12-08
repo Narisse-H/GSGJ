@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
-using UnityEngine.UIElements;
 
 public class Stream : MonoBehaviour
 {
@@ -28,7 +27,7 @@ public class Stream : MonoBehaviour
     private int m_level;
     private int m_score;
     private int single_score;
-    private GameObject canvas;
+    //private GameObject canvas;
     [SerializeField] private RectTransform danmaku_area;
     public TMP_Text danmaku_prefab;
     [SerializeField] private List<TMP_Text> chat_list = new();
@@ -37,7 +36,6 @@ public class Stream : MonoBehaviour
     {
         public string text;
         public float[] v;
-        //WIP
     }
     [System.Serializable] public class DanmakuBank
     {
@@ -76,10 +74,9 @@ public class Stream : MonoBehaviour
 
     private void SpawnDanmaku()
     {
-        Vector3 danmaku_spawn_position = new(Random.Range(9.5f, 11f), Random.Range(-7f, 6.5f), 0f);
+        Vector3 danmaku_spawn_position = new(Random.Range(11f, 12f), Random.Range(-6f, 6.3f), 0f);
         TMP_Text danmaku = Instantiate(danmaku_prefab, danmaku_area, false);
         danmaku.GetComponent<Danmaku>().danmaku_speed = 40;
-        //TMP_Text chat = Instantiate(danmaku_prefab, canvas.transform, false);
         //danmaku.text = RandomChooseDanmaku(danmaku_bank);
         float[] t_vector = new float[] {1.0f, 0.0f, 0.0f, 0.1f, 0.0f, 0.5f, 0.0f, 1.0f};
         danmaku.text = RandomSimilarDanmaku(danmaku_bank, t_vector);
@@ -112,7 +109,6 @@ public class Stream : MonoBehaviour
     private void SetupDanmakuArea()
     {
         Camera cam = Camera.main;
-
         Vector3 bl = cam.WorldToScreenPoint(new Vector3(-17.16f, -7.34f, 0f));
         Vector3 tr = cam.WorldToScreenPoint(new Vector3( 7.99f,  6.77f, 0f));
         danmaku_area.anchorMin = Vector2.zero;
@@ -138,7 +134,7 @@ public class Stream : MonoBehaviour
     {
         SetupDanmakuArea();
         data_manager = GameObject.FindGameObjectWithTag("GameController");
-        canvas = GameObject.FindGameObjectWithTag("UI");
+        //canvas = GameObject.FindGameObjectWithTag("UI");
         LoadStreamData();
         LoadDanmaku();
     }
