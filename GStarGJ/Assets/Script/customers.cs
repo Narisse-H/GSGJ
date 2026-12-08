@@ -8,8 +8,6 @@ public class customers : MonoBehaviour
 {
     public Vector3[] points;      // 坐标点列表
     public float speed = 2f;
-
-    
     private Vector3 target;
     public Vector3 pos1;
     public Vector3 pos2;
@@ -17,7 +15,6 @@ public class customers : MonoBehaviour
     public Vector3 pos4;
     public Vector3 pos5;
     public SpriteRenderer sr;
-
     public DialogueUI dialogueUI;
     public string dialogue;
 
