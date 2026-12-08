@@ -20,7 +20,7 @@ public class Store : MonoBehaviour
     void Update()
     {
         if (current_customers >= max_customers) return;
-        if (current_customers==0)
+        if (current_customers == 0)
         {
             GameObject c = Instantiate(customerPrefab);
             current_customers++;
