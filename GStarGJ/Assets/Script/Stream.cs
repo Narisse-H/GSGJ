@@ -29,6 +29,7 @@ public class Stream : MonoBehaviour
     private int m_score;
     private int single_score;
     private GameObject canvas;
+    [SerializeField] private RectTransform danmaku_area;
     public TMP_Text danmaku_prefab;
     [SerializeField] private List<TMP_Text> chat_list = new();
     [SerializeField] private TextAsset danmaku_file;
@@ -75,8 +76,8 @@ public class Stream : MonoBehaviour
 
     private void SpawnDanmaku()
     {
-        Vector3 danmaku_spawn_position = new(Random.Range(9.5f, 11f), Random.Range(-7f, 6.5f), -3);
-        TMP_Text danmaku = Instantiate(danmaku_prefab, canvas.transform, false);
+        Vector3 danmaku_spawn_position = new(Random.Range(9.5f, 11f), Random.Range(-7f, 6.5f), 0f);
+        TMP_Text danmaku = Instantiate(danmaku_prefab, danmaku_area, false);
         danmaku.GetComponent<Danmaku>().danmaku_speed = 40;
         //TMP_Text chat = Instantiate(danmaku_prefab, canvas.transform, false);
         //danmaku.text = RandomChooseDanmaku(danmaku_bank);
@@ -108,6 +109,19 @@ public class Stream : MonoBehaviour
         return pool[Random.Range(0, pool.Count)].text;
     }
 
+    private void SetupDanmakuArea()
+    {
+        Camera cam = Camera.main;
+
+        Vector3 bl = cam.WorldToScreenPoint(new Vector3(-17.16f, -7.34f, 0f));
+        Vector3 tr = cam.WorldToScreenPoint(new Vector3( 7.99f,  6.77f, 0f));
+        danmaku_area.anchorMin = Vector2.zero;
+        danmaku_area.anchorMax = Vector2.zero;
+        danmaku_area.pivot = Vector2.zero;
+        danmaku_area.anchoredPosition = new Vector2(bl.x, bl.y);
+        danmaku_area.sizeDelta = new Vector2(tr.x - bl.x, tr.y - bl.y);
+    }
+
     private void InStreamBegin()
     {
         single_score = 0;
@@ -122,6 +136,7 @@ public class Stream : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        SetupDanmakuArea();
         data_manager = GameObject.FindGameObjectWithTag("GameController");
         canvas = GameObject.FindGameObjectWithTag("UI");
         LoadStreamData();
