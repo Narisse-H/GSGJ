@@ -104,3 +104,9 @@ MonoBehaviour:
   speed: 2
   pos1: {x: -6.4, y: 0, z: 0}
   pos2: {x: -9.5, y: 0, z: 0}
+  pos3: {x: -9.5, y: -4, z: 0}
+  pos4: {x: -5, y: -4, z: 0}
+  pos5: {x: -5, y: -6.3, z: 0}
+  sr: {fileID: 8768555759720904276}
+  dialogueUI: {fileID: 0}
+  dialogue: kskbl
