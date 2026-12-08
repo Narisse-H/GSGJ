@@ -27,7 +27,7 @@ public class Stream : MonoBehaviour
     private int m_level;
     private int m_score;
     private int single_score;
-    //private GameObject canvas;
+    private float[] tgt_meme_v;
     [SerializeField] private RectTransform danmaku_area;
     public TMP_Text danmaku_prefab;
     [SerializeField] private List<TMP_Text> chat_list = new();
@@ -129,12 +129,19 @@ public class Stream : MonoBehaviour
         m_score = data_manager.GetComponent<Save>().save_data.popularity_score;
     }
 
+    private void MemeMoment()
+    {
+        if (meme_moment)
+        {
+            //WIP
+        }
+    }
+
     // Start is called before the first frame update
     void Start()
     {
         SetupDanmakuArea();
         data_manager = GameObject.FindGameObjectWithTag("GameController");
-        //canvas = GameObject.FindGameObjectWithTag("UI");
         LoadStreamData();
         LoadDanmaku();
     }
@@ -146,6 +153,10 @@ public class Stream : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.Space))
         {
             SpawnDanmaku();
+        }
+        if (Input.GetKeyDown(KeyCode.M))
+        {
+            meme_moment = true;
         }
     }
 }
