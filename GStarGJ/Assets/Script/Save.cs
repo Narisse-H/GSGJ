@@ -6,8 +6,7 @@ using UnityEngine;
 
 public class Save : MonoBehaviour
 {
-    [Serializable]
-    public class SaveData
+    [Serializable] public class SaveData
     {
         public int popularity_score;
         public int operating_days;
