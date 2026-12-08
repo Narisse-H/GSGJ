@@ -305,7 +305,7 @@ Transform:
   m_GameObject: {fileID: 494383547}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.49, y: 6.21, z: 0.024017425}
+  m_LocalPosition: {x: 0.49, y: 6.21, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -389,7 +389,7 @@ Transform:
   m_GameObject: {fileID: 596613007}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 9.89, y: -1.02, z: 0.024017425}
+  m_LocalPosition: {x: 9.89, y: -1.02, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -657,7 +657,7 @@ Transform:
   m_GameObject: {fileID: 1087521032}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.95, y: -0.24, z: 0.024017425}
+  m_LocalPosition: {x: -2.95, y: -0.24, z: 0}
   m_LocalScale: {x: 1.04, y: 1.04, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5008,7 +5008,7 @@ Transform:
   m_GameObject: {fileID: 2006473754}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.94, y: -6.46, z: 0.024017425}
+  m_LocalPosition: {x: -2.94, y: -6.46, z: 0}
   m_LocalScale: {x: 1.04, y: 1.04, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -5117,6 +5117,8 @@ MonoBehaviour:
   danmaku_prefab: {fileID: 7592300109728237784, guid: 3ed45663363e02a408bb6e0e063373fb, type: 3}
   chat_list: []
   danmaku_file: {fileID: 4900000, guid: 88522c13e1974494cbdbc030e2c9f678, type: 3}
+  meme_moment: 0
+  similarity_bar: 0.995
 --- !u!1 &2064351589
 GameObject:
   m_ObjectHideFlags: 0
@@ -5239,6 +5241,10 @@ PrefabInstance:
     - target: {fileID: 8174376213746340117, guid: 3ed45663363e02a408bb6e0e063373fb, type: 3}
       propertyPath: m_Name
       value: Text (TMP)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8174376213746340117, guid: 3ed45663363e02a408bb6e0e063373fb, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

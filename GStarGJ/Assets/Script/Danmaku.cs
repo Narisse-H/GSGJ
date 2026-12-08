@@ -16,7 +16,7 @@ public class Danmaku : MonoBehaviour
     public int danmaku_speed;
     private void SelfControl()
     {
-        if (transform.position.x < -18)
+        if (transform.position.x < -17.5)
         {
             Destroy(gameObject);
         }

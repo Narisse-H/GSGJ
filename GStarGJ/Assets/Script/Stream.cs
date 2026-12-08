@@ -47,6 +47,7 @@ public class Stream : MonoBehaviour
     }
     private DanmakuBank danmaku_bank;
     public bool meme_moment = false;
+    public float similarity_bar = 0.995f;
 
     private float CalculateVectorSimilarity(float[] vector_a, float[] vector_b)
     {
@@ -74,11 +75,13 @@ public class Stream : MonoBehaviour
 
     private void SpawnDanmaku()
     {
-        Vector3 danmaku_spawn_position = new Vector3(Random.Range(9.5f, 11f), Random.Range(-7f, 6.5f), -3);
+        Vector3 danmaku_spawn_position = new(Random.Range(9.5f, 11f), Random.Range(-7f, 6.5f), -3);
         TMP_Text danmaku = Instantiate(danmaku_prefab, canvas.transform, false);
         danmaku.GetComponent<Danmaku>().danmaku_speed = 40;
         //TMP_Text chat = Instantiate(danmaku_prefab, canvas.transform, false);
-        danmaku.text = RandomChooseDanmaku(danmaku_bank);
+        //danmaku.text = RandomChooseDanmaku(danmaku_bank);
+        float[] t_vector = new float[] {1.0f, 0.0f, 0.0f, 0.1f, 0.0f, 0.5f, 0.0f, 1.0f};
+        danmaku.text = RandomSimilarDanmaku(danmaku_bank, t_vector);
         Vector3 screenPos = Camera.main.WorldToScreenPoint(danmaku_spawn_position);
         danmaku.rectTransform.position = new Vector3(screenPos.x, screenPos.y, 0f);
         chat_list.Add(danmaku);
@@ -97,12 +100,12 @@ public class Stream : MonoBehaviour
         for (int i = 0; i < bank.danmaku.Length; i++)
         {
             needle = bank.danmaku[i];
-            if (CalculateVectorSimilarity(needle.v, vector) < 0.90f)
+            if (CalculateVectorSimilarity(needle.v, vector) > similarity_bar)
             {
                 pool.Add(needle);
             }
         }
-        return "";//WIP
+        return pool[Random.Range(0, pool.Count)].text;
     }
 
     private void InStreamBegin()
