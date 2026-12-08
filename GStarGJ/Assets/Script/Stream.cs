@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.UIElements;
 
 public class Stream : MonoBehaviour
 {
@@ -24,40 +25,104 @@ public class Stream : MonoBehaviour
             Right-bottom:   7.99, -7.34
     */
     private GameObject data_manager;
-    private GameObject canvas;
-    public TMP_Text danmaku_prefab;
-    [SerializeField] private List<TMP_Text> chat_list = new();
-    //[SerializeField] private List<string> danmaku_bank = new();
-    private static string danmaku_bank_path; 
     private int m_level;
     private int m_score;
     private int single_score;
-    private void SpawnDanmaku(string text)
+    private GameObject canvas;
+    public TMP_Text danmaku_prefab;
+    [SerializeField] private List<TMP_Text> chat_list = new();
+    [SerializeField] private TextAsset danmaku_file;
+    [System.Serializable] public class Danmaku_node
+    {
+        public string text;
+        public float[] v;
+        //WIP
+    }
+    [System.Serializable] public class DanmakuBank
+    {
+        public string version;
+        public string metric;
+        public string[] axes;
+        public Danmaku_node[] danmaku;
+    }
+    private DanmakuBank danmaku_bank;
+    public bool meme_moment = false;
+
+    private float CalculateVectorSimilarity(float[] vector_a, float[] vector_b)
+    {
+        float dot = 0f, na = 0f, nb = 0f;
+        for (int i = 0; i < vector_a.Length; i++)
+        {
+            dot += vector_a[i] * vector_b[i];
+            na  += vector_a[i] * vector_a[i];
+            nb  += vector_b[i] * vector_b[i];
+        }
+        if (na <= 0f || nb <= 0f)
+        {
+            return 0f;
+        }
+        else
+        {
+            return dot / (Mathf.Sqrt(na) * Mathf.Sqrt(nb));
+        }
+    }
+
+    private void LoadDanmaku()
+    {
+        danmaku_bank = JsonUtility.FromJson<DanmakuBank>(danmaku_file.text);
+    }
+
+    private void SpawnDanmaku()
     {
         Vector3 danmaku_spawn_position = new Vector3(Random.Range(9.5f, 11f), Random.Range(-7f, 6.5f), -3);
         TMP_Text danmaku = Instantiate(danmaku_prefab, canvas.transform, false);
         danmaku.GetComponent<Danmaku>().danmaku_speed = 40;
         //TMP_Text chat = Instantiate(danmaku_prefab, canvas.transform, false);
-        danmaku.text = text;
+        danmaku.text = RandomChooseDanmaku(danmaku_bank);
         Vector3 screenPos = Camera.main.WorldToScreenPoint(danmaku_spawn_position);
         danmaku.rectTransform.position = new Vector3(screenPos.x, screenPos.y, 0f);
         chat_list.Add(danmaku);
     }
+
+    private string RandomChooseDanmaku(DanmakuBank bank)
+    {
+        int i = Random.Range(0, bank.danmaku.Length);
+        return danmaku_bank.danmaku[i].text;
+    }
+
+    private string RandomSimilarDanmaku(DanmakuBank bank, float[] vector)
+    {
+        List<Danmaku_node> pool = new();
+        Danmaku_node needle;
+        for (int i = 0; i < bank.danmaku.Length; i++)
+        {
+            needle = bank.danmaku[i];
+            if (CalculateVectorSimilarity(needle.v, vector) < 0.90f)
+            {
+                pool.Add(needle);
+            }
+        }
+        return "";//WIP
+    }
+
     private void InStreamBegin()
     {
         single_score = 0;
     }
+
     private void LoadStreamData()
     {
         m_level = data_manager.GetComponent<Save>().save_data.operating_days;
         m_score = data_manager.GetComponent<Save>().save_data.popularity_score;
     }
+
     // Start is called before the first frame update
     void Start()
     {
         data_manager = GameObject.FindGameObjectWithTag("GameController");
         canvas = GameObject.FindGameObjectWithTag("UI");
         LoadStreamData();
+        LoadDanmaku();
     }
 
     // Update is called once per frame
@@ -66,7 +131,7 @@ public class Stream : MonoBehaviour
         //For testing purpose
         if (Input.GetKeyDown(KeyCode.Space))
         {
-            SpawnDanmaku("Hello World!");
+            SpawnDanmaku();
         }
     }
 }

@@ -5116,7 +5116,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   danmaku_prefab: {fileID: 7592300109728237784, guid: 3ed45663363e02a408bb6e0e063373fb, type: 3}
   chat_list: []
-  danmaku_bank: []
+  danmaku_file: {fileID: 4900000, guid: 88522c13e1974494cbdbc030e2c9f678, type: 3}
 --- !u!1 &2064351589
 GameObject:
   m_ObjectHideFlags: 0
