@@ -78,8 +78,7 @@ public class Stream : MonoBehaviour
         TMP_Text danmaku = Instantiate(danmaku_prefab, danmaku_area, false);
         danmaku.GetComponent<Danmaku>().danmaku_speed = 40;
         //danmaku.text = RandomChooseDanmaku(danmaku_bank);
-        float[] t_vector = new float[] {1.0f, 0.0f, 0.0f, 0.1f, 0.0f, 0.5f, 0.0f, 1.0f};
-        danmaku.text = RandomSimilarDanmaku(danmaku_bank, t_vector);
+        danmaku.text = RandomSimilarDanmaku(danmaku_bank, tgt_meme_v);
         Vector3 screenPos = Camera.main.WorldToScreenPoint(danmaku_spawn_position);
         danmaku.rectTransform.position = new Vector3(screenPos.x, screenPos.y, 0f);
         chat_list.Add(danmaku);
@@ -129,11 +128,15 @@ public class Stream : MonoBehaviour
         m_score = data_manager.GetComponent<Save>().save_data.popularity_score;
     }
 
-    private void MemeMoment()
+    private void DanmakuSpawnLoop()
     {
         if (meme_moment)
         {
-            //WIP
+            RandomSimilarDanmaku(danmaku_bank, tgt_meme_v);
+        }
+        else
+        {
+            RandomChooseDanmaku(danmaku_bank);
         }
     }
 
@@ -144,6 +147,10 @@ public class Stream : MonoBehaviour
         data_manager = GameObject.FindGameObjectWithTag("GameController");
         LoadStreamData();
         LoadDanmaku();
+
+        //For testing purpose
+        tgt_meme_v = danmaku_bank.danmaku[Random.Range(0, danmaku_bank.danmaku.Length)].v;
+        //For testing purpose
     }
 
     // Update is called once per frame

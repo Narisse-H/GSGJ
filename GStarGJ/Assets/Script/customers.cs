@@ -8,6 +8,7 @@ public class customers : MonoBehaviour
 {
     public Vector3[] points;      // 坐标点列表
     public float speed = 2f;
+    public Vector2[] wypt_list;
     private Vector3 target;
     public Vector3 pos1;
     public Vector3 pos2;
@@ -17,6 +18,8 @@ public class customers : MonoBehaviour
     public SpriteRenderer sr;
     public DialogueUI dialogueUI;
     public string dialogue;
+    public GameObject stream_logic;
+    public Stream stream_script;
 
     public IEnumerator MoveThenStay(Vector3 pos, float stayTime, bool talk)
     {
@@ -28,8 +31,9 @@ public class customers : MonoBehaviour
                 transform.position, pos, speed * Time.deltaTime);
             yield return null;
         }//移动
-        if (talk)//对话
+        if (talk)
         {
+            //stream_script.meme_moment = true;
             dialogueUI.Show(dialogue);
 
             while (!dialogueUI.isClosed)
@@ -43,26 +47,28 @@ public class customers : MonoBehaviour
         }
     }
 
-    
+
     void Start()
     {
-            // 自动在场景里找到 DialogueUI 脚本
-            if (dialogueUI == null)
-            {
-                dialogueUI = FindObjectOfType<DialogueUI>();
-            }
+        //stream_logic = GameObject.FindGameObjectWithTag("Stream");
+        //stream_script = stream_logic.GetComponent<Stream>();
+        // 自动在场景里找到 DialogueUI 脚本
+        if (dialogueUI == null)
+        {
+            dialogueUI = FindObjectOfType<DialogueUI>();
+        }
         target = points[Random.Range(0, points.Length)];
         StartCoroutine(Move());
     }
     void Update()
-    { 
-       
+    {
+
     }
     IEnumerator Move()
     {
-        yield return MoveThenStay(target, 1f,false);   
-        yield return MoveThenStay(pos1, 0f,false); 
-        yield return MoveThenStay(pos2, 1f,true);
+        yield return MoveThenStay(target, 1f, false);
+        yield return MoveThenStay(pos1, 0f, false);
+        yield return MoveThenStay(pos2, 1f, true);//Talking Waypoint
         yield return MoveThenStay(pos3, 0f, false);
         yield return MoveThenStay(pos4, 0f, false);
         yield return MoveThenStay(pos5, 0f, false);

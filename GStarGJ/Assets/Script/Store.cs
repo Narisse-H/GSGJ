@@ -8,8 +8,15 @@ public class Store : MonoBehaviour
     private int current_customers;
 
     public GameObject customerPrefab;
+    public Vector2 spawn_pos;
+    public Vector2 waypoints;
 
-    public Vector2 refresh;
+    private void SpawnCustomer(GameObject prefab, Vector2 pos)
+    {
+        GameObject customer = Instantiate(prefab);
+        current_customers++;
+        customer.transform.position = pos;
+    }
 
     void Start()
     {
@@ -19,13 +26,9 @@ public class Store : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (current_customers >= max_customers) return;
         if (current_customers == 0)
         {
-            GameObject c = Instantiate(customerPrefab);
-            current_customers++;
-            c.transform.position = refresh;
+            SpawnCustomer(customerPrefab, spawn_pos);
         }
-
     }
 }
