@@ -26,18 +26,22 @@ public class Stream : MonoBehaviour
     private GameObject data_manager;
     private GameObject canvas;
     public TMP_Text danmaku_prefab;
-    [SerializeField] private List<TMP_Text> danmaku_list = new();
+    [SerializeField] private List<TMP_Text> chat_list = new();
+    //[SerializeField] private List<string> danmaku_bank = new();
+    private static string danmaku_bank_path; 
     private int m_level;
     private int m_score;
     private int single_score;
     private void SpawnDanmaku(string text)
     {
-        Vector3 spawn_position = new Vector3(Random.Range(10f, 12f), Random.Range(-7.34f, 6.77f), -3);
+        Vector3 danmaku_spawn_position = new Vector3(Random.Range(9.5f, 11f), Random.Range(-7f, 6.5f), -3);
         TMP_Text danmaku = Instantiate(danmaku_prefab, canvas.transform, false);
+        danmaku.GetComponent<Danmaku>().danmaku_speed = 40;
+        //TMP_Text chat = Instantiate(danmaku_prefab, canvas.transform, false);
         danmaku.text = text;
-        Vector3 screenPos = Camera.main.WorldToScreenPoint(spawn_position);
+        Vector3 screenPos = Camera.main.WorldToScreenPoint(danmaku_spawn_position);
         danmaku.rectTransform.position = new Vector3(screenPos.x, screenPos.y, 0f);
-        danmaku_list.Add(danmaku);
+        chat_list.Add(danmaku);
     }
     private void InStreamBegin()
     {
