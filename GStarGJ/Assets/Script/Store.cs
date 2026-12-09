@@ -11,15 +11,17 @@ public class Store : MonoBehaviour
     public GameObject customerPrefab;
     public Vector2 spawn_pos;
     public Vector2[] io_wypt;
-    public Vector2[] waypoints;
-    public bool[] necessary;
+    public Vector2[] passed_wypt;
+    [SerializeField] private bool[] passed_wypt_occupy;
+    public Vector2[] waiting_wypt;
+    [SerializeField] private bool[] waiting_wypt_occupy;
 
     private void SpawnCustomer(GameObject prefab, Vector2 pos)
     {
         GameObject customer = Instantiate(prefab);
         current_customers++;
         customer.transform.position = pos;
-        customer.GetComponent<customers>().wypt_list = waypoints;
+        //customer.GetComponent<customers>().wypt_list
     }
 
     void Start()
