@@ -233,10 +233,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 37413151}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.16, y: 0.233}
-  m_AnchorMax: {x: 0.16, y: 0.233}
+  m_AnchorMin: {x: 0.136, y: 0.172}
+  m_AnchorMax: {x: 0.136, y: 0.172}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 220, y: 100}
+  m_SizeDelta: {x: 270, y: 111}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &173884759
 MonoBehaviour:
@@ -3145,10 +3145,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 37413151}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.16, y: 0.100}
-  m_AnchorMax: {x: 0.16, y: 0.100}
+  m_AnchorMin: {x: 0.322, y: 0.172}
+  m_AnchorMax: {x: 0.322, y: 0.172}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 220, y: 100}
+  m_SizeDelta: {x: 270, y: 111}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1900000012
 CanvasRenderer:
