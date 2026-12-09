@@ -9,25 +9,26 @@ public class customers : MonoBehaviour
     public Vector3[] points;      // 坐标点列表
     public float speed = 2f;
     public Vector2[] wypt_list;
-    private Vector3 target;
-    public Vector3 pos1;
-    public Vector3 pos2;
-    public Vector3 pos3;
-    public Vector3 pos4;
-    public Vector3 pos5;
+    private Vector2 target;
+    public Vector2 pos1;
+    public Vector2 pos2;
+    public Vector2 pos3;
+    public Vector2 pos4;
+    public Vector2 pos5;
     public SpriteRenderer sr;
     public DialogueUI dialogueUI;
     public string dialogue;
+    //public bool isbossTalk=false;
     public GameObject stream_logic;
     public Stream stream_script;
 
-    public IEnumerator MoveThenStay(Vector3 pos, float stayTime, bool talk)
+    public IEnumerator MoveThenStay(Vector2 pos, float stayTime, bool talk)
     {
-        while (Vector3.Distance(transform.position, pos) > 0.05f)
+        while (Vector2.Distance(transform.position, pos) > 0.05f)
         {
             sr.flipX = pos.x < transform.position.x;//翻转
 
-            transform.position = Vector3.MoveTowards(
+            transform.position = Vector2.MoveTowards(
                 transform.position, pos, speed * Time.deltaTime);
             yield return null;
         }//移动
@@ -37,7 +38,7 @@ public class customers : MonoBehaviour
             dialogueUI.Show(dialogue);
 
             while (!dialogueUI.isClosed)
-                yield return null;
+                yield return new WaitForSeconds(stayTime);//点了按钮才弹员工对话框，等待n秒
 
             dialogueUI.Hide();
         }

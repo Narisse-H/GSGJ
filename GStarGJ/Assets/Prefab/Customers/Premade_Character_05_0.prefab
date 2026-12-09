@@ -102,6 +102,7 @@ MonoBehaviour:
   - {x: -1.5, y: -3, z: 0}
   - {x: -6.5, y: -2.5, z: 0}
   speed: 2
+  wypt_list: []
   pos1: {x: -6.4, y: 0, z: 0}
   pos2: {x: -9.5, y: 0, z: 0}
   pos3: {x: -9.5, y: -4, z: 0}
@@ -110,3 +111,5 @@ MonoBehaviour:
   sr: {fileID: 8768555759720904276}
   dialogueUI: {fileID: 0}
   dialogue: kskbl
+  stream_logic: {fileID: 0}
+  stream_script: {fileID: 0}
