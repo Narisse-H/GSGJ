@@ -28,9 +28,11 @@ public class Stream : MonoBehaviour
     private int m_score;
     private int single_score;
     private float[] tgt_meme_v;
+    public float danmaku_spawn_interval = 3f;
+    [SerializeField] private float waiting_time = 0f;
     [SerializeField] private RectTransform danmaku_area;
     public TMP_Text danmaku_prefab;
-    [SerializeField] private List<TMP_Text> chat_list = new();
+    //[SerializeField] private List<TMP_Text> chat_list = new();
     [SerializeField] private TextAsset danmaku_file;
     [System.Serializable] public class Danmaku_node
     {
@@ -77,11 +79,17 @@ public class Stream : MonoBehaviour
         Vector3 danmaku_spawn_position = new(Random.Range(11f, 12f), Random.Range(-6f, 6.3f), 0f);
         TMP_Text danmaku = Instantiate(danmaku_prefab, danmaku_area, false);
         danmaku.GetComponent<Danmaku>().danmaku_speed = 40;
-        //danmaku.text = RandomChooseDanmaku(danmaku_bank);
-        danmaku.text = RandomSimilarDanmaku(danmaku_bank, tgt_meme_v);
+        if (meme_moment)
+        {
+            danmaku.text = RandomSimilarDanmaku(danmaku_bank, tgt_meme_v);
+        }
+        else
+        {
+            danmaku.text = RandomChooseDanmaku(danmaku_bank);
+        }
         Vector3 screenPos = Camera.main.WorldToScreenPoint(danmaku_spawn_position);
         danmaku.rectTransform.position = new Vector3(screenPos.x, screenPos.y, 0f);
-        chat_list.Add(danmaku);
+        //chat_list.Add(danmaku);
     }
 
     private string RandomChooseDanmaku(DanmakuBank bank)
@@ -130,13 +138,25 @@ public class Stream : MonoBehaviour
 
     private void DanmakuSpawnLoop()
     {
-        if (meme_moment)
+        if (meme_moment && waiting_time >= danmaku_spawn_interval)
         {
-            RandomSimilarDanmaku(danmaku_bank, tgt_meme_v);
+            for (int i = 0; i < Random.Range(1, 5); i++)
+            {
+                SpawnDanmaku();
+            }
+            waiting_time = 0f;
         }
         else
         {
-            RandomChooseDanmaku(danmaku_bank);
+            if (waiting_time >= danmaku_spawn_interval)
+            {
+                SpawnDanmaku();
+                waiting_time = 0f;
+            }
+            else
+            {
+                waiting_time += Time.deltaTime;
+            }
         }
     }
 
@@ -165,5 +185,7 @@ public class Stream : MonoBehaviour
         {
             meme_moment = true;
         }
+        DanmakuSpawnLoop();
+        //For testing purpose
     }
 }

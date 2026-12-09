@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Store : MonoBehaviour
@@ -9,13 +10,16 @@ public class Store : MonoBehaviour
 
     public GameObject customerPrefab;
     public Vector2 spawn_pos;
-    public Vector2 waypoints;
+    public Vector2[] io_wypt;
+    public Vector2[] waypoints;
+    public bool[] necessary;
 
     private void SpawnCustomer(GameObject prefab, Vector2 pos)
     {
         GameObject customer = Instantiate(prefab);
         current_customers++;
         customer.transform.position = pos;
+        customer.GetComponent<customers>().wypt_list = waypoints;
     }
 
     void Start()

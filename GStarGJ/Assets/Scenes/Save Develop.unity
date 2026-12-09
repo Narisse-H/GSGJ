@@ -1369,6 +1369,62 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1020870106
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1020870108}
+  - component: {fileID: 1020870107}
+  m_Layer: 0
+  m_Name: Store(Logic)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1020870107
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1020870106}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3396fa3ba991894ab4fdee2d9cf61c7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  max_customers: 0
+  customerPrefab: {fileID: 2857995363515682437, guid: 397b62ad9f5339d4db8c048fefa0f644, type: 3}
+  spawn_pos: {x: -8, y: -7}
+  waypoints:
+  - {x: -8, y: -5.5}
+  - {x: -2.5, y: -5}
+  - {x: 3.6, y: 2}
+  - {x: -2.5, y: 2}
+  - {x: -11.8, y: 1}
+  - {x: -8, y: -5.5}
+  - {x: -8, y: -7}
+  necessary: 01000000010101
+--- !u!4 &1020870108
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1020870106}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1087521032
 GameObject:
   m_ObjectHideFlags: 0
@@ -6371,9 +6427,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1d14cc9c1619f64d9519e0940b7d14e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  danmaku_spawn_interval: 3
+  waiting_time: 0
   danmaku_area: {fileID: 622881370}
   danmaku_prefab: {fileID: 7592300109728237784, guid: 3ed45663363e02a408bb6e0e063373fb, type: 3}
-  chat_list: []
   danmaku_file: {fileID: 4900000, guid: 88522c13e1974494cbdbc030e2c9f678, type: 3}
   meme_moment: 0
   similarity_bar: 0.995
@@ -6402,7 +6459,7 @@ Transform:
   m_GameObject: {fileID: 2064351589}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.99, y: -7.34, z: 1}
+  m_LocalPosition: {x: -11.8, y: -0.64, z: 1}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6602,7 +6659,8 @@ SceneRoots:
   - {fileID: 975654965}
   - {fileID: 351881765}
   - {fileID: 2015669127}
-  - {fileID: 2064351590}
   - {fileID: 203775143}
   - {fileID: 1561830160}
   - {fileID: 152826880}
+  - {fileID: 1020870108}
+  - {fileID: 2064351590}
