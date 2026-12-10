@@ -28,9 +28,11 @@ public class Stream : MonoBehaviour
     private int m_score;
     private int single_score;
     private float[] tgt_meme_v;
+    public float danmaku_spawn_interval = 3f;
+    [SerializeField] private float waiting_time = 0f;
     [SerializeField] private RectTransform danmaku_area;
     public TMP_Text danmaku_prefab;
-    [SerializeField] private List<TMP_Text> chat_list = new();
+    //[SerializeField] private List<TMP_Text> chat_list = new();
     [SerializeField] private TextAsset danmaku_file;
     [System.Serializable] public class Danmaku_node
     {
@@ -47,6 +49,13 @@ public class Stream : MonoBehaviour
     private DanmakuBank danmaku_bank;
     public bool meme_moment = false;
     public float similarity_bar = 0.995f;
+
+    [Header("梗弹幕爆发")]
+    [Tooltip("爆发持续时间的随机范围（秒）")]
+    public float meme_duration_min = 3f;
+    public float meme_duration_max = 5f;
+    [Tooltip("爆发期间的发弹幕间隔（秒），比平时密集")]
+    public float meme_spawn_interval = 1f;
 
     private float CalculateVectorSimilarity(float[] vector_a, float[] vector_b)
     {
@@ -72,17 +81,46 @@ public class Stream : MonoBehaviour
         danmaku_bank = JsonUtility.FromJson<DanmakuBank>(danmaku_file.text);
     }
 
+    /// <summary>开始一段“梗”弹幕爆发：以指定向量随机生成相近弹幕，持续 3~5 秒（随机）</summary>
+    public void StartMemeBurst(float[] vector, float duration = -1f)
+    {
+        tgt_meme_v = vector;
+        meme_moment = true;
+
+        if (duration <= 0f)
+        {
+            duration = Random.Range(meme_duration_min, meme_duration_max);
+        }
+
+        CancelInvoke(nameof(StopMemeBurst));
+        Invoke(nameof(StopMemeBurst), duration);
+
+        // 立刻先喷一批，不用等第一个间隔
+        SpawnDanmaku();
+        waiting_time = 0f;
+    }
+
+    private void StopMemeBurst()
+    {
+        meme_moment = false;
+    }
+
     private void SpawnDanmaku()
     {
         Vector3 danmaku_spawn_position = new(Random.Range(11f, 12f), Random.Range(-6f, 6.3f), 0f);
         TMP_Text danmaku = Instantiate(danmaku_prefab, danmaku_area, false);
         danmaku.GetComponent<Danmaku>().danmaku_speed = 40;
-        //danmaku.text = RandomChooseDanmaku(danmaku_bank);
-        float[] t_vector = new float[] {1.0f, 0.0f, 0.0f, 0.1f, 0.0f, 0.5f, 0.0f, 1.0f};
-        danmaku.text = RandomSimilarDanmaku(danmaku_bank, t_vector);
+        if (meme_moment)
+        {
+            danmaku.text = RandomSimilarDanmaku(danmaku_bank, tgt_meme_v);
+        }
+        else
+        {
+            danmaku.text = RandomChooseDanmaku(danmaku_bank);
+        }
         Vector3 screenPos = Camera.main.WorldToScreenPoint(danmaku_spawn_position);
         danmaku.rectTransform.position = new Vector3(screenPos.x, screenPos.y, 0f);
-        chat_list.Add(danmaku);
+        //chat_list.Add(danmaku);
     }
 
     private string RandomChooseDanmaku(DanmakuBank bank)
@@ -93,15 +131,33 @@ public class Stream : MonoBehaviour
 
     private string RandomSimilarDanmaku(DanmakuBank bank, float[] vector)
     {
+        if (bank == null || bank.danmaku == null || bank.danmaku.Length == 0)
+        {
+            return "...";
+        }
+        if (vector == null || vector.Length == 0)
+        {
+            return RandomChooseDanmaku(bank);
+        }
+
         List<Danmaku_node> pool = new();
         Danmaku_node needle;
         for (int i = 0; i < bank.danmaku.Length; i++)
         {
             needle = bank.danmaku[i];
+            if (needle == null || needle.v == null || needle.v.Length != vector.Length)
+            {
+                continue;
+            }
             if (CalculateVectorSimilarity(needle.v, vector) > similarity_bar)
             {
                 pool.Add(needle);
             }
+        }
+
+        if (pool.Count == 0)
+        {
+            return RandomChooseDanmaku(bank);
         }
         return pool[Random.Range(0, pool.Count)].text;
     }
@@ -129,11 +185,35 @@ public class Stream : MonoBehaviour
         m_score = data_manager.GetComponent<Save>().save_data.popularity_score;
     }
 
-    private void MemeMoment()
+    private void DanmakuSpawnLoop()
     {
+        float interval = meme_moment ? meme_spawn_interval : danmaku_spawn_interval;
+
         if (meme_moment)
         {
-            //WIP
+            if (waiting_time >= interval)
+            {
+                for (int i = 0; i < Random.Range(1, 5); i++)
+                {
+                    SpawnDanmaku();
+                }
+                waiting_time = 0f;
+            }
+            else
+            {
+                waiting_time += Time.deltaTime;
+            }
+            return;
+        }
+
+        if (waiting_time >= interval)
+        {
+            SpawnDanmaku();
+            waiting_time = 0f;
+        }
+        else
+        {
+            waiting_time += Time.deltaTime;
         }
     }
 
@@ -144,6 +224,10 @@ public class Stream : MonoBehaviour
         data_manager = GameObject.FindGameObjectWithTag("GameController");
         LoadStreamData();
         LoadDanmaku();
+
+        //For testing purpose
+        tgt_meme_v = danmaku_bank.danmaku[Random.Range(0, danmaku_bank.danmaku.Length)].v;
+        //For testing purpose
     }
 
     // Update is called once per frame
@@ -158,5 +242,7 @@ public class Stream : MonoBehaviour
         {
             meme_moment = true;
         }
+        DanmakuSpawnLoop();
+        //For testing purpose
     }
 }

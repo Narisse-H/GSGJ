@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4388614853450669659}
   - component: {fileID: 8768555759720904276}
-  - component: {fileID: 1226325473222188784}
+  - component: {fileID: 3175862708658755230}
   m_Layer: 0
   m_Name: Premade_Character_05_0
   m_TagString: Untagged
@@ -85,7 +85,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &1226325473222188784
+--- !u!114 &3175862708658755230
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -97,16 +97,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a20ec26f48a1014f912a5df220e6770, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  points:
-  - {x: -1.5, y: 0.7, z: 0}
-  - {x: -1.5, y: -3, z: 0}
-  - {x: -6.5, y: -2.5, z: 0}
   speed: 2
-  pos1: {x: -6.4, y: 0, z: 0}
-  pos2: {x: -9.5, y: 0, z: 0}
-  pos3: {x: -9.5, y: -4, z: 0}
-  pos4: {x: -5, y: -4, z: 0}
-  pos5: {x: -5, y: -6.3, z: 0}
-  sr: {fileID: 8768555759720904276}
+  wypt_list: []
+  sr: {fileID: 0}
   dialogueUI: {fileID: 0}
-  dialogue: kskbl
+  dialogue: 
