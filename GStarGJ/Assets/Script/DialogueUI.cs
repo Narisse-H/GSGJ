@@ -11,7 +11,7 @@ public class DialogueUI : MonoBehaviour
 
     [Header("字幕样式（与弹幕区分）")]
     [Tooltip("0 表示沿用预制体的字号")]
-    public float font_size = 20f;
+    public float font_size = 35f;
     public Color text_color = new Color(1f, 0.95f, 0.75f);
     [Tooltip("描边宽度，0 表示不加描边")]
     public float outline_width = 0.2f;

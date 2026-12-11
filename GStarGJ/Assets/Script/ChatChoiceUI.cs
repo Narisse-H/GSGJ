@@ -6,7 +6,7 @@ using UnityEngine.UI;
 /// <summary>
 /// 黄色区域里的三选一弹幕选项：一条和对话相近，两条不相干。
 /// Panel / 按钮 / 文本都可以在 Inspector 里手动配；留空时会自动生成。
-/// </summary>
+/// </summary>s
 public class ChatChoiceUI : MonoBehaviour
 {
     [Header("手动配置（可留空，留空则自动生成）")]
@@ -17,10 +17,10 @@ public class ChatChoiceUI : MonoBehaviour
     [Header("自动生成")]
     public bool auto_build_when_empty = true;
     [Tooltip("选项区在屏幕上的位置（0~1，左下为 0,0）——覆盖整个聊天记录区")]
-    public Vector2 viewport_min = new Vector2(0.738f, 0.127f);
+    public Vector2 viewport_min = new Vector2(0.728f, 0.127f);
     public Vector2 viewport_max = new Vector2(0.986f, 0.726f);
     [Tooltip("按钮文字字号")]
-    public float option_font_size = 18f;
+    public float option_font_size = 40f;
     [Tooltip("按钮文字最多显示几行，超出用省略号")]
     public int option_max_lines = 2;
     [Tooltip("按钮文字用的 TMP 预制体，留空则借用 DialogueUI 的（带中文字体）")]
