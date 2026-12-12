@@ -5,33 +5,23 @@
     public class MusicPlayer1 : MonoBehaviour
     {
         public AudioSource music_player1;
-        public AudioClip background_music;
-        public AudioClip game_music;
-        private bool waiting;
-    void OnMouseDown()
-    {
-        if(game_music!=null && !waiting)
-        {
-            music_player1.clip = game_music;
-            music_player1.Play();
-            waiting = true;
-        }
-    }
+        public AudioClip first;
+        public AudioClip cycle;
     // Start is called before the first frame update
     void Start()
     {
         music_player1 = GetComponent<AudioSource>();
-        music_player1.loop = true;
-        waiting = false;
-        if(background_music != null)
-        {
-            music_player1.clip = background_music;
-            music_player1.Play();
-        }
+        music_player1.loop = false;
+        music_player1.clip = first;
+        music_player1.Play();
     }
     // Update is called once per frame
     void Update()
     {
-        
-    }
+        if(!music_player1.isPlaying)
+        {
+            music_player1.clip = cycle;
+            music_player1.loop = true;
+            music_player1.Play();
+        }
     }
