@@ -6,8 +6,7 @@ using UnityEngine;
 
 public class Save : MonoBehaviour
 {
-    [Serializable]
-    public class SaveData
+    [Serializable] public class SaveData
     {
         public int popularity_score;
         public int operating_days;
@@ -65,6 +64,12 @@ public class Save : MonoBehaviour
 
     public bool HasSave() => File.Exists(Save_Path);
 
+    /// <summary>加分（计分板会自动刷新）</summary>
+    public void AddScore(int amount)
+    {
+        save_data.popularity_score += amount;
+    }
+
     public void DeleteSave()
     {
         if (HasSave()) File.Delete(Save_Path);
@@ -77,6 +82,12 @@ public class Save : MonoBehaviour
     void Start()
     {
         LoadGame();
+
+        // 场景里没有计分板就自动补一个（显示在底部黄色区域）
+        if (FindObjectOfType<ScoreboardUI>() == null)
+        {
+            gameObject.AddComponent<ScoreboardUI>();
+        }
     }
 
     // Update is called once per frame
