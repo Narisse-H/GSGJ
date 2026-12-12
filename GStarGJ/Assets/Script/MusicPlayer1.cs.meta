@@ -3,7 +3,10 @@ guid: ae56e652453025044a1e80ff64ec6abd
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - music_player1: {instanceID: 0}
+  - firstmusic: {fileID: 8300000, guid: 8701193bed6232d46bf4757e8338daa3, type: 3}
+  - cycle: {fileID: 8300000, guid: dd74ed23468deb0418f82909e891cb21, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 
